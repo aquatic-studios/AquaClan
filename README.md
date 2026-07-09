@@ -1,11 +1,12 @@
 # AquaClan API
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5+-dark_green.svg)](https://shields.io/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.8+26.2-dark_green.svg)](https://shields.io/)
 [![Java](https://img.shields.io/badge/Java-17-dark_green.svg)](https://shields.io/)
+[![Folia](https://img.shields.io/badge/Folia-Supported-blueviolet.svg)](https://papermc.io/software/folia)
 [![JitPack](https://jitpack.io/v/aquatic-studios/AquaClan.svg)](https://jitpack.io/#aquatic-studios/AquaClan)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The public developer API for **AquaClan**, a free clan plugin for Spigot / Paper **1.16.5+**.
+The public developer API for **AquaClan**, a free clan plugin for Spigot / Paper **1.8-26.2**.
 Build add-ons that read and modify clans, listen to clan events, and register custom
 `/clan` sub-commands, menus and menu actions.
 
