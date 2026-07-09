@@ -113,6 +113,11 @@ Every event is fired by the plugin. Cancellable ones can be stopped from an `@Ev
 | `ClanRenameEvent` | ✅ | a clan is renamed |
 | `ClanBankTransactionEvent` | ✅ | a bank deposit / withdraw |
 | `ClanChatEvent` | ✅ | a clan chat message is sent |
+| `ClanTagChangeEvent` | ✅ | a clan tag is set or cleared |
+| `ClanBannerChangeEvent` | ✅ | a clan banner is changed |
+| `ClanHomeCreateEvent` | ✅ | a clan home is set |
+| `ClanSettingChangeEvent` | ✅ | a clan toggle changes |
+| `ClanMailSendEvent` | ✅ | clan mail is sent |
 | `ClanLeaveEvent` | ❌ | a player leaves |
 | `ClanRoleChangeEvent` | ❌ | a member's role changes |
 | `ClanRelationEvent` | ❌ | an ally / rival is added or removed |
