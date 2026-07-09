@@ -50,6 +50,10 @@ public interface Clan {
 
     @NotNull Set<String> rivals();
 
+    @NotNull Set<String> allyRequests();
+
+    @NotNull Set<String> rivalRequests();
+
     boolean isAlly(@NotNull String clanKey);
 
     boolean isRival(@NotNull String clanKey);
@@ -63,6 +67,14 @@ public interface Clan {
     @NotNull Map<String, String> metadata();
 
     @Nullable String metadata(@NotNull String key);
+
+    boolean setting(@NotNull String key, boolean fallback);
+
+    @Nullable String tag();
+
+    boolean hasTag();
+
+    int slots(int configDefault);
 
     boolean hasBanner();
 
