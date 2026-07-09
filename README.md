@@ -140,6 +140,21 @@ api.registerMenuSource("my_source", provider);  // custom paginated menu content
 api.registerMenuAction("mytoken", action);      // [mytoken] arg inside menu button commands
 ```
 
+### Module data
+
+Store your own typed data per clan under a module namespace. It is saved inside the clan
+(no extra files or database) and survives restarts.
+
+```java
+ClanData data = api.getData(clan, "quests");   // namespaced to your module
+int done = data.getInt("completed", 0);
+data.setInt("completed", done + 1);
+api.save(clan);                                 // persist your changes
+```
+
+Supported types: `String`, `int`, `long`, `double`, `boolean`. Combine `getData` with
+`registerMenuSource` and a menu button to give your module its own tab.
+
 ## Commands
 
 Main command: `/clan` — aliases `/aquaclan`, `/aqclan`, `/aqc`.

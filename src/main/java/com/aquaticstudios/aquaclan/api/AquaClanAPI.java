@@ -124,6 +124,8 @@ public interface AquaClanAPI {
 
     @NotNull Map<String, String> getMetadata(@NotNull Clan clan);
 
+    @NotNull ClanData getData(@NotNull Clan clan, @NotNull String moduleId);
+
     int getMaxLevel();
 
     long getLevelThreshold(int level);
