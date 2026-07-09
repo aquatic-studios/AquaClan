@@ -62,11 +62,37 @@ import com.aquaticstudios.aquaclan.api.AquaClanProvider;
 import com.aquaticstudios.aquaclan.api.Clan;
 
 AquaClanAPI api = AquaClanProvider.get();
+```
 
+**1. Read a player's clan and reward it**
+
+```java
 api.getClanByPlayer(player.getUniqueId()).ifPresent(clan -> {
-    api.addPoints(clan, 100);              // fires ClanPointsChangeEvent (+ level up)
-    api.deposit(clan, 500.0);              // clan bank
-    api.setMetadata(clan, "kills_today", "42");
+    api.addPoints(clan, 100);                    // fires ClanPointsChangeEvent (+ level up)
+    api.deposit(clan, 500.0);                    // clan bank
+    api.setMetadata(clan, "kills_today", "42");  // your own persistent data, stored per clan
+});
+```
+
+**2. Create and set up a clan**
+
+```java
+api.createClan("Warriors", leader.getUniqueId()).ifPresent(clan -> {
+    api.setTag(clan, "<gradient:#54ADF4:#56FF00>WAR</gradient>"); // legacy, hex or MiniMessage
+    api.setHome(clan, "base", leader.getLocation());
+    api.setSetting(clan, "open", true);          // anyone can /clan join Warriors
+    api.sendMail(clan, leader.getUniqueId(), leader.getName(), "Welcome to the clan!");
+});
+```
+
+**3. Register a custom placeholder using the level API**
+
+```java
+// %aquaclan_progress% -> "1200 / 1500 (300 to go)"
+api.registerPlaceholder("progress", (viewer, clan) -> {
+    if (clan == null) return "No clan";
+    long next = api.getLevelThreshold(clan.level() + 1);
+    return clan.points() + " / " + next + " (" + api.getPointsToNext(clan) + " to go)";
 });
 ```
 
