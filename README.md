@@ -1,0 +1,177 @@
+# AquaClan API
+
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5+-dark_green.svg)](https://shields.io/)
+[![Java](https://img.shields.io/badge/Java-17-dark_green.svg)](https://shields.io/)
+[![JitPack](https://jitpack.io/v/aquatic-studios/AquaClan.svg)](https://jitpack.io/#aquatic-studios/AquaClan)
+
+The public developer API for **AquaClan**, a free clan plugin for Spigot / Paper **1.16.5+**.
+Build add-ons that read and modify clans, listen to clan events, and register custom
+`/clan` sub-commands, menus and menu actions.
+
+> [!IMPORTANT]
+> Add `AquaClan` to your **plugin.yml** so it loads before your add-on:
+> ```yaml
+> softdepend: [AquaClan]
+> ```
+
+> [!NOTE]
+> Depend on the API at **compile time only** (`provided` / `compileOnly`).
+> The AquaClan plugin already ships the implementation at runtime — do **not** shade it.
+
+## Getting Started
+
+Add the JitPack repository and the API dependency. Use a released tag or a commit hash as the version.
+
+#### Maven ![JitPack](https://jitpack.io/v/aquatic-studios/AquaClan.svg)
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependency>
+    <groupId>com.github.aquatic-studios</groupId>
+    <artifactId>AquaClan</artifactId>
+    <version>1.0.0</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+#### Gradle (Kotlin DSL)
+
+```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
+dependencies {
+    compileOnly("com.github.aquatic-studios:AquaClan:1.0.0")
+}
+```
+
+## Usage
+
+Grab the API through the provider (it is also registered as a Bukkit service):
+
+```java
+import com.aquaticstudios.aquaclan.api.AquaClanAPI;
+import com.aquaticstudios.aquaclan.api.AquaClanProvider;
+import com.aquaticstudios.aquaclan.api.Clan;
+
+AquaClanAPI api = AquaClanProvider.get();
+
+api.getClanByPlayer(player.getUniqueId()).ifPresent(clan -> {
+    api.addPoints(clan, 100);              // fires ClanPointsChangeEvent (+ level up)
+    api.deposit(clan, 500.0);              // clan bank
+    api.setMetadata(clan, "kills_today", "42");
+});
+```
+
+> [!CAUTION]
+> All write methods (create, add/remove members, points, bank, relations, metadata…)
+> must be called on the **main server thread**. Reads are safe from the cache.
+
+### Events
+
+Every event is fired by the plugin. Cancellable ones can be stopped from an `@EventHandler`.
+
+| Event | Cancellable | Fired when |
+|-------|:-----------:|------------|
+| `ClanCreateEvent` | ✅ | a clan is created |
+| `ClanDisbandEvent` | ✅ | a clan is disbanded |
+| `ClanJoinEvent` | ✅ | a player joins a clan |
+| `ClanKickEvent` | ✅ | a member is kicked |
+| `ClanRenameEvent` | ✅ | a clan is renamed |
+| `ClanBankTransactionEvent` | ✅ | a bank deposit / withdraw |
+| `ClanChatEvent` | ✅ | a clan chat message is sent |
+| `ClanLeaveEvent` | ❌ | a player leaves |
+| `ClanRoleChangeEvent` | ❌ | a member's role changes |
+| `ClanRelationEvent` | ❌ | an ally / rival is added or removed |
+| `ClanPointsChangeEvent` | ❌ | clan points change |
+| `ClanLevelUpEvent` | ❌ | a clan levels up |
+
+```java
+@EventHandler
+public void onLevelUp(ClanLevelUpEvent event) {
+    Clan clan = event.getClan();
+    getLogger().info(clan.name() + " reached level " + event.getNewLevel());
+}
+```
+
+### Extending /clan
+
+```java
+api.registerCommand(new MySubCommand());        // adds /clan <yours>
+api.registerMenuSource("my_source", provider);  // custom paginated menu content
+api.registerMenuAction("mytoken", action);      // [mytoken] arg inside menu button commands
+```
+
+## Commands
+
+Main command: `/clan` — aliases `/aquaclan`, `/aqclan`, `/aqc`.
+
+| Command | Description |
+|---------|-------------|
+| `/clan` | Open the clan menu |
+| `/clan create <name>` | Create a clan |
+| `/clan disband [confirm]` | Delete your clan |
+| `/clan invite/accept/deny/cancel` | Invitations |
+| `/clan join <clan>` | Join an open clan |
+| `/clan kick/promote/demote/transfer <player>` | Manage members |
+| `/clan member invite/kick/list/search` | Member tools |
+| `/clan ally add/remove/accept/deny/list <clan>` | Alliances |
+| `/clan rival add/remove/accept/deny/list <clan>` | Rivalries |
+| `/clan home create/delete/list/teleport/view` | Clan homes |
+| `/clan bank deposit/withdraw/balance` | Clan bank |
+| `/clan mail send/read/clear` | Clan mail |
+| `/clan banner edit/upload/view/delete` | Clan banner |
+| `/clan custom tag <text>` | Custom colored tag |
+| `/clan settings view/set/toggle` | Clan toggles |
+| `/clan role view/set/sync` | Role permissions |
+| `/clan regroup send/accept` | Rally the clan |
+| `/clan profile view/set` | Player profile |
+| `/clan info/list/top/chat` | Info |
+| `/clan description/rename/nickname/ff/ban/unban/logger` | More tools |
+| `/clan admin <...>` | Admin tools (migrate, points, slots, changetag…) |
+| `/clan reload` | Reload configuration |
+
+## Permissions
+
+| Permission | Default | Description |
+|------------|:-------:|-------------|
+| `aquaclan.command` … `aquaclan.rival` | `true` | Player commands (create, invite, home, bank, ally, rival…) |
+| `aquaclan.clan.tag.custom` | `true` | Use `/clan custom tag` |
+| `aquaclan.clan.leader.custom.banner` | `true` | Use the banner editor |
+| `aquaclan.limit.vip` / `mvp` / `legend` | — | Higher member limits (configurable) |
+| `aquaclan.admin` | `op` | `/clan admin` |
+| `aquaclan.reload` | `op` | `/clan reload` |
+
+## PlaceholderAPI
+
+Works in the plugin menus, messages, and anywhere PlaceholderAPI is supported.
+
+| Placeholder | Output |
+|-------------|--------|
+| `%aquaclan_has_clan%` | `Yes` / `No` |
+| `%aquaclan_name%` | Clan name |
+| `%aquaclan_tag%` | Clan tag (colored) |
+| `%aquaclan_nickname%` | Clan display name |
+| `%aquaclan_description%` | Clan description |
+| `%aquaclan_leader%` | Leader name |
+| `%aquaclan_role%` | Your role in the clan |
+| `%aquaclan_level%` · `%aquaclan_points%` · `%aquaclan_points_next%` | Level and points |
+| `%aquaclan_members%` · `%aquaclan_online%` · `%aquaclan_max_members%` · `%aquaclan_slots%` | Member counts |
+| `%aquaclan_kills%` · `%aquaclan_deaths%` · `%aquaclan_kdr%` | Combat stats |
+| `%aquaclan_bank%` | Clan bank balance |
+| `%aquaclan_allies%` · `%aquaclan_rivals%` | Relation counts |
+| `%aquaclan_friendly_fire%` · `%aquaclan_verified%` · `%aquaclan_has_banner%` | Flags |
+| `%aquaclan_mail_unread%` | Unread mail count |
+| `%aquaclan_created%` | Creation date |
+| `%aquaclan_count%` | Total clans on the server |
+| `%aquaclan_setting_<key>%` | A clan toggle as `ON` / `OFF` (`open`, `ally_chat`, `public_home`, `join_notify`) |
+
+## Credits
+
+Developed by **Senkex** — Aquatic Studios.
