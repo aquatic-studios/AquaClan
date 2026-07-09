@@ -23,7 +23,7 @@ Build add-ons that read and modify clans, listen to clan events, and register cu
 
 Add the JitPack repository and the API dependency. Use a released tag or a commit hash as the version.
 
-#### Maven ![JitPack](https://jitpack.io/v/aquatic-studios/AquaClan.svg)
+#### Maven
 
 ```xml
 <repositories>
