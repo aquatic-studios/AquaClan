@@ -36,7 +36,7 @@ Add the JitPack repository and the API dependency. Use a released tag or a commi
 <dependency>
     <groupId>com.github.aquatic-studios</groupId>
     <artifactId>AquaClan</artifactId>
-    <version>1.0.0</version>
+    <version>VERSION</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -48,7 +48,7 @@ repositories {
     maven("https://jitpack.io")
 }
 dependencies {
-    compileOnly("com.github.aquatic-studios:AquaClan:1.0.0")
+    compileOnly("com.github.aquatic-studios:AquaClan:VERSION")
 }
 ```
 
